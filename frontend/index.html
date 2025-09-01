@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پارس دنتال - تجهیزات دندانپزشکی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(15, 23, 42, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(71, 85, 105, 0.8);
+            color: white;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            border-color: #60a5fa;
+        }
+        
+        .nav-item {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #60a5fa, #3b82f6);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .nav-item.active::after,
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        
+        .category-filter {
+            background: linear-gradient(145deg, #374151, #4b5563);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .category-filter.active {
+            background: linear-gradient(145deg, #1d4ed8, #2563eb);
+            color: white;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+        
+        .feature-icon {
+            background: linear-gradient(145deg, #374151, #4b5563);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            background: linear-gradient(145deg, #1d4ed8, #2563eb);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .section.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        .floating-card {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .stats-counter {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.4), rgba(30, 41, 59, 0.3));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(145deg, #1d4ed8, #2563eb);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(29, 78, 216, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(29, 78, 216, 0.5);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(145deg, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+        
+        .page-background {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, #1e293b, #334155);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            transition: all 0.4s ease;
+            color: white;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .service-icon {
+            background: linear-gradient(145deg, #374151, #4b5563);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            background: linear-gradient(145deg, #1d4ed8, #2563eb);
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .dark-card {
+            background: linear-gradient(145deg, #1e293b, #334155);
+            color: white;
+        }
+        
+        .dark-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+    </style>
+</head>
+<body class="page-background">
+    <!-- Navigation -->
+    <nav class="bg-slate-900/95 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-slate-700">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center text-white text-2xl font-bold">
+                        P
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">پارس دنتال</h1>
+                        <p class="text-sm text-slate-300">تجهیزات دندانپزشکی پیشرفته</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-8">
+                    <button class="nav-item active text-white font-medium py-2 px-4" onclick="showSection('home')">
+                        خانه
+                    </button>
+                    <button class="nav-item text-slate-300 font-medium py-2 px-4 hover:text-white" onclick="showSection('catalog')">
+                        محصولات
+                    </button>
+                    <button class="nav-item text-slate-300 font-medium py-2 px-4 hover:text-white" onclick="showSection('about')">
+                        درباره ما
+                    </button>
+                    <button class="nav-item text-slate-300 font-medium py-2 px-4 hover:text-white" onclick="showSection('contact')">
+                        تماس
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <!-- Hero Section -->
+        <div class="hero-gradient hero-pattern text-white relative overflow-hidden">
+            <div class="container mx-auto px-6 py-24 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                            آینده
+                            <span class="block text-yellow-300">دندانپزشکی</span>
+                        </h1>
+                        <p class="text-xl mb-8 opacity-90 leading-relaxed">
+                            با بیش از 15 سال تجربه، پیشرو در تامین مدرن‌ترین تجهیزات دندانپزشکی با کیفیت جهانی
+                        </p>
+                        <div class="flex gap-4">
+                            <button class="btn-primary px-8 py-4 rounded-full font-bold text-lg text-white" onclick="showSection('catalog')">
+                                مشاهده محصولات
+                            </button>
+                            <button class="glass-effect px-8 py-4 rounded-full font-bold text-lg hover:bg-slate-800/40 transition-all text-white">
+                                مشاوره رایگان
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="floating-card bg-slate-800/30 backdrop-blur-md rounded-3xl p-8 border border-slate-600">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4">🦷</div>
+                                <h3 class="text-2xl font-bold mb-4 text-white">تجهیزات پیشرفته</h3>
+                                <p class="opacity-90 text-slate-200">با تکنولوژی روز دنیا</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="container mx-auto px-6 pb-12">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="stats-counter rounded-2xl p-6 text-center">
+                        <div class="text-3xl font-bold mb-2 text-white">500+</div>
+                        <p class="opacity-80 text-slate-200">کلینیک مجهز</p>
+                    </div>
+                    <div class="stats-counter rounded-2xl p-6 text-center">
+                        <div class="text-3xl font-bold mb-2 text-white">15</div>
+                        <p class="opacity-80 text-slate-200">سال تجربه</p>
+                    </div>
+                    <div class="stats-counter rounded-2xl p-6 text-center">
+                        <div class="text-3xl font-bold mb-2 text-white">200+</div>
+                        <p class="opacity-80 text-slate-200">محصول متنوع</p>
+                    </div>
+                    <div class="stats-counter rounded-2xl p-6 text-center">
+                        <div class="text-3xl font-bold mb-2 text-white">24/7</div>
+                        <p class="opacity-80 text-slate-200">پشتیبانی</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="py-20 dark-section">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-white mb-4">چرا پارس دنتال؟</h2>
+                    <p class="text-xl text-slate-300 max-w-2xl mx-auto">
+                        ما با ارائه بهترین تجهیزات و خدمات، شریک موثق شما در موفقیت کلینیک هستیم
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="feature-card group text-center p-8 rounded-3xl dark-card shadow-lg hover:shadow-2xl transition-all duration-500">
+                        <div class="feature-icon w-20 h-20 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-6">
+                            ✨
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">کیفیت برتر</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            تمامی محصولات دارای استانداردهای بین‌المللی CE و FDA با گارانتی معتبر
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card group text-center p-8 rounded-3xl dark-card shadow-lg hover:shadow-2xl transition-all duration-500">
+                        <div class="feature-icon w-20 h-20 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-6">
+                            🚀
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">تحویل سریع</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            ارسال رایگان به سراسر کشور و نصب توسط تکنسین‌های مجرب در کمترین زمان
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card group text-center p-8 rounded-3xl dark-card shadow-lg hover:shadow-2xl transition-all duration-500">
+                        <div class="feature-icon w-20 h-20 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-6">
+                            🛡️
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">پشتیبانی کامل</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            خدمات پس از فروش 24 ساعته، آموزش کاربران و سرویس دوره‌ای تجهیزات
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <div class="py-20 bg-slate-800">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-white mb-4">خدمات ما</h2>
+                    <p class="text-xl text-slate-300 max-w-2xl mx-auto">
+                        مجموعه کاملی از خدمات تخصصی برای تجهیز و راه‌اندازی کلینیک‌های دندانپزشکی
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="service-card text-center p-6">
+                        <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">
+                            🛠️
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">نصب و راه‌اندازی</h3>
+                        <p class="text-slate-300 text-sm">نصب تخصصی توسط تکنسین‌های مجرب</p>
+                    </div>
+                    
+                    <div class="service-card text-center p-6">
+                        <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">
+                            📚
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">آموزش کاربران</h3>
+                        <p class="text-slate-300 text-sm">آموزش کامل نحوه استفاده از تجهیزات</p>
+                    </div>
+                    
+                    <div class="service-card text-center p-6">
+                        <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">
+                            🔧
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">تعمیر و نگهداری</h3>
+                        <p class="text-slate-300 text-sm">سرویس دوره‌ای و تعمیرات تخصصی</p>
+                    </div>
+                    
+                    <div class="service-card text-center p-6">
+                        <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">
+                            💬
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">مشاوره رایگان</h3>
+                        <p class="text-slate-300 text-sm">مشاوره تخصصی برای انتخاب تجهیزات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials Section -->
+        <div class="py-20 dark-section">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-white mb-4">نظرات مشتریان</h2>
+                    <p class="text-xl text-slate-300">
+                        تجربه کلینیک‌هایی که به ما اعتماد کرده‌اند
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="testimonial-card rounded-3xl p-8">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                                د
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">دکتر احمدی</h4>
+                                <p class="text-slate-300 text-sm">کلینیک دندانپزشکی سپهر</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">
+                            "کیفیت تجهیزات و خدمات پس از فروش پارس دنتال فوق‌العاده است. 
+                            تیم فنی آن‌ها همیشه در دسترس و پاسخگو هستند."
+                        </p>
+                        <div class="flex gap-1 mt-4">
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card rounded-3xl p-8">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center text-white font-bold">
+                                د
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">دکتر محمدی</h4>
+                                <p class="text-slate-300 text-sm">مرکز دندانپزشکی آرامش</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">
+                            "از زمان تجهیز کلینیک با محصولات پارس دنتال، 
+                            کیفیت خدمات ما به مراتب بهتر شده و رضایت بیماران افزایش یافته."
+                        </p>
+                        <div class="flex gap-1 mt-4">
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card rounded-3xl p-8">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+                                د
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">دکتر رضایی</h4>
+                                <p class="text-slate-300 text-sm">کلینیک تخصصی دندان</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">
+                            "قیمت‌های رقابتی، کیفیت عالی و مشاوره تخصصی. 
+                            پارس دنتال بهترین انتخاب برای تجهیز کلینیک است."
+                        </p>
+                        <div class="flex gap-1 mt-4">
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-yellow-400">⭐</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Products Section -->
+        <div class="py-20 bg-slate-800">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-white mb-4">جدیدترین محصولات</h2>
+                    <p class="text-xl text-slate-300">
+                        آخرین تجهیزات وارد شده با تکنولوژی روز دنیا
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="dark-card rounded-3xl p-6 shadow-lg">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">
+                                🔬
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">میکروسکوپ دندانپزشکی</h3>
+                            <span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-medium">جدید</span>
+                        </div>
+                        <p class="text-slate-300 text-center mb-4">
+                            میکروسکوپ پیشرفته با بزرگنمایی 40 برابر برای جراحی‌های دقیق
+                        </p>
+                        <div class="text-center">
+                            <button class="btn-primary px-6 py-2 rounded-full text-white font-medium" onclick="showSection('catalog')">
+                                مشاهده جزئیات
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="dark-card rounded-3xl p-6 shadow-lg">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-600 to-green-700 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">
+                                📡
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">سیستم رادیوگرافی 3D</h3>
+                            <span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-medium">جدید</span>
+                        </div>
+                        <p class="text-slate-300 text-center mb-4">
+                            تصویربرداری سه‌بعدی با کیفیت فوق‌العاده برای تشخیص دقیق
+                        </p>
+                        <div class="text-center">
+                            <button class="btn-primary px-6 py-2 rounded-full text-white font-medium" onclick="showSection('catalog')">
+                                مشاهده جزئیات
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="dark-card rounded-3xl p-6 shadow-lg">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-600 to-purple-700 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">
+                                🤖
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">ربات جراحی دندان</h3>
+                            <span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-medium">جدید</span>
+                        </div>
+                        <p class="text-slate-300 text-center mb-4">
+                            تکنولوژی هوش مصنوعی برای جراحی‌های پیچیده و دقیق
+                        </p>
+                        <div class="text-center">
+                            <button class="btn-primary px-6 py-2 rounded-full text-white font-medium" onclick="showSection('catalog')">
+                                مشاهده جزئیات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="bg-gradient-to-r from-slate-800 to-slate-900 py-16">
+            <div class="container mx-auto px-6 text-center text-white">
+                <h2 class="text-4xl font-bold mb-4">آماده همکاری با شما هستیم</h2>
+                <p class="text-xl mb-8 opacity-90">
+                    برای مشاوره رایگان و بازدید از محصولات با ما تماس بگیرید
+                </p>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all" onclick="showSection('contact')">
+                    درخواست مشاوره
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="section">
+        <div class="hero-gradient text-white py-16">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl font-bold mb-4">کاتالوگ محصولات</h1>
+                <p class="text-xl opacity-90">مجموعه کاملی از تجهیزات دندانپزشکی پیشرفته</p>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 py-12">
+            <!-- Category Filters -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="category-filter active px-8 py-3 rounded-full font-medium" onclick="filterProducts('all')">
+                    همه محصولات
+                </button>
+                <button class="category-filter px-8 py-3 rounded-full font-medium" onclick="filterProducts('diagnostic')">
+                    تشخیصی
+                </button>
+                <button class="category-filter px-8 py-3 rounded-full font-medium" onclick="filterProducts('treatment')">
+                    درمانی
+                </button>
+                <button class="category-filter px-8 py-3 rounded-full font-medium" onclick="filterProducts('surgical')">
+                    جراحی
+                </button>
+                <button class="category-filter px-8 py-3 rounded-full font-medium" onclick="filterProducts('equipment')">
+                    تجهیزات کلینیک
+                </button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="productsGrid">
+                <!-- Product 1 -->
+                <div class="product-card rounded-3xl p-8 shadow-lg" data-category="diagnostic">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4">
+                            🔍
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">دستگاه رادیوگرافی دیجیتال</h3>
+                        <span class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium">تشخیصی</span>
+                    </div>
+                    <div class="space-y-4 text-slate-300">
+                        <div class="bg-slate-700 rounded-xl p-4">
+                            <p class="font-semibold text-white mb-2">مدل: DX-2000 Pro</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    تصویربرداری با کیفیت 4K
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    کاهش 90% تابش
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    نمایش فوری تصاویر
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-600 to-emerald-600 p-4 rounded-xl border border-green-500">
+                            <p class="text-white font-bold text-lg">💰 45,000,000 تومان</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card rounded-3xl p-8 shadow-lg" data-category="treatment">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-green-600 to-green-700 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4">
+                            🪑
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">یونیت دندانپزشکی</h3>
+                        <span class="bg-green-600 text-white px-4 py-2 rounded-full text-sm font-medium">درمانی</span>
+                    </div>
+                    <div class="space-y-4 text-slate-300">
+                        <div class="bg-slate-700 rounded-xl p-4">
+                            <p class="font-semibold text-white mb-2">مدل: Elite Chair 3000</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    صندلی ارگونومیک هوشمند
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    سیستم آب و هوای یکپارچه
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    چراغ LED طبیعی
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-600 to-emerald-600 p-4 rounded-xl border border-green-500">
+                            <p class="text-white font-bold text-lg">💰 120,000,000 تومان</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card rounded-3xl p-8 shadow-lg" data-category="diagnostic">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-purple-600 to-purple-700 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4">
+                            📷
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">دوربین داخل دهانی</h3>
+                        <span class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium">تشخیصی</span>
+                    </div>
+                    <div class="space-y-4 text-slate-300">
+                        <div class="bg-slate-700 rounded-xl p-4">
+                            <p class="font-semibold text-white mb-2">مدل: IntraOral Cam HD</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    رزولوشن Full HD
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    نور LED قابل تنظیم
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    اتصال بی‌سیم
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-600 to-emerald-600 p-4 rounded-xl border border-green-500">
+                            <p class="text-white font-bold text-lg">💰 8,500,000 تومان</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card rounded-3xl p-8 shadow-lg" data-category="treatment">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-cyan-600 to-cyan-700 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4">
+                            🌊
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">دستگاه جرم‌گیری التراسونیک</h3>
+                        <span class="bg-green-600 text-white px-4 py-2 rounded-full text-sm font-medium">درمانی</span>
+                    </div>
+                    <div class="space-y-4 text-slate-300">
+                        <div class="bg-slate-700 rounded-xl p-4">
+                            <p class="font-semibold text-white mb-2">مدل: UltraClean Pro</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    فرکانس قابل تنظیم
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    نوک‌های متنوع
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    عملکرد بی‌صدا
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-600 to-emerald-600 p-4 rounded-xl border border-green-500">
+                            <p class="text-white font-bold text-lg">💰 15,000,000 تومان</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card rounded-3xl p-8 shadow-lg" data-category="surgical">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-red-600 to-red-700 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4">
+                            ⚡
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">دستگاه الکتروسرجری</h3>
+                        <span class="bg-red-600 text-white px-4 py-2 rounded-full text-sm font-medium">جراحی</span>
+                    </div>
+                    <div class="space-y-4 text-slate-300">
+                        <div class="bg-slate-700 rounded-xl p-4">
+                            <p class="font-semibold text-white mb-2">مدل: SurgiMax 500</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    برش و لخته‌سازی همزمان
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    کنترل دقیق قدرت
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    سیستم ایمنی چندگانه
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-600 to-emerald-600 p-4 rounded-xl border border-green-500">
+                            <p class="text-white font-bold text-lg">💰 35,000,000 تومان</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card rounded-3xl p-8 shadow-lg" data-category="equipment">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4">
+                            🧼
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">دستگاه اتوکلاو</h3>
+                        <span class="bg-purple-600 text-white px-4 py-2 rounded-full text-sm font-medium">تجهیزات کلینیک</span>
+                    </div>
+                    <div class="space-y-4 text-slate-300">
+                        <div class="bg-slate-700 rounded-xl p-4">
+                            <p class="font-semibold text-white mb-2">مدل: SterilMax 18L</p>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    ظرفیت 18 لیتری
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    سیکل سریع
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    خشک‌کن داخلی
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-600 to-emerald-600 p-4 rounded-xl border border-green-500">
+                            <p class="text-white font-bold text-lg">💰 25,000,000 تومان</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="hero-gradient text-white py-16">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl font-bold mb-4">درباره پارس دنتال</h1>
+                <p class="text-xl opacity-90">پیشرو در صنعت تجهیزات دندانپزشکی</p>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-6 py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-white mb-8">داستان موفقیت ما</h2>
+                    <div class="space-y-6 text-slate-300 leading-relaxed">
+                        <p class="text-lg">
+                            شرکت پارس دنتال از سال 1388 با هدف ارتقای سطح خدمات دندانپزشکی در کشور، 
+                            فعالیت خود را آغاز کرده است. ما با تکیه بر تجربه و دانش روز، 
+                            توانسته‌ایم به یکی از معتبرترین تامین‌کنندگان تجهیزات دندانپزشکی تبدیل شویم.
+                        </p>
+                        <p class="text-lg">
+                            تیم متخصص ما شامل مهندسان، تکنسین‌های مجرب و مشاوران فنی است که 
+                            همواره در خدمت ارائه بهترین راهکارها به مشتریان عزیز هستند.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-12">
+                        <div class="text-center p-6 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl">
+                            <div class="text-3xl font-bold text-white mb-2">500+</div>
+                            <p class="text-blue-100">کلینیک مجهز شده</p>
+                        </div>
+                        <div class="text-center p-6 bg-gradient-to-br from-green-600 to-green-700 rounded-2xl">
+                            <div class="text-3xl font-bold text-white mb-2">98%</div>
+                            <p class="text-green-100">رضایت مشتریان</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-slate-700 to-slate-800 rounded-3xl p-12 text-center">
+                        <div class="text-8xl mb-6">🏆</div>
+                        <h3 class="text-3xl font-bold text-white mb-4">ماموریت ما</h3>
+                        <p class="text-lg text-slate-300 leading-relaxed">
+                            ارتقای کیفیت خدمات دندانپزشکی از طریق تامین تجهیزات مدرن، 
+                            آموزش تخصصی و پشتیبانی جامع
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Contact Section -->
+<section id="contact" class="section">
+  <div class="hero-gradient text-white py-16">
+    <div class="container mx-auto px-6 text-center">
+      <h1 class="text-4xl font-bold mb-4">تماس با ما</h1>
+      <p class="text-xl opacity-90">
+        ما آماده همکاری و خدمت‌رسانی به شما هستیم
+      </p>
+    </div>
+
+    <div class="container mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div>
+          <h2 class="text-3xl font-bold text-white mb-8">اطلاعات تماس</h2>
+          <div class="space-y-8">
+            <div
+              class="flex items-start gap-6 p-6 bg-slate-800 rounded-2xl shadow-lg"
+            >
+              <div
+                class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white text-xl"
+              >
+                📍
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-lg mb-2">
+                  آدرس دفتر مرکزی
+                </h3>
+                <p class="text-slate-300">
+                  تهران، خیابان ولیعصر، نزدیک به پارک وی، پلاک 1234
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="flex items-start gap-6 p-6 bg-slate-800 rounded-2xl shadow-lg"
+            >
+              <div
+                class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center text-white text-xl"
+              >
+                📞
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-lg mb-2">تلفن تماس</h3>
+                <p class="text-slate-300">021-88776655 (خط ویژه فروش)</p>
+                <p class="text-slate-300">021-88776656 (پشتیبانی فنی)</p>
+              </div>
+            </div>
+
+            <div
+              class="flex items-start gap-6 p-6 bg-slate-800 rounded-2xl shadow-lg"
+            >
+              <div
+                class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-xl"
+              >
+                📧
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-lg mb-2">ایمیل</h3>
+                <p class="text-slate-300">info@parsdental.ir</p>
+                <p class="text-slate-300">support@parsdental.ir</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-800 rounded-3xl p-8 shadow-xl">
+          <h3 class="text-2xl font-bold text-white mb-6">
+            درخواست مشاوره رایگان
+          </h3>
+
+          <form id="contactForm" onsubmit="submitForm(event)" class="space-y-6">
+            <div>
+              <label class="block text-slate-300 font-medium mb-3" for="name"
+                >نام و نام خانوادگی</label
+              >
+              <input
+                type="text"
+                name="name"
+                id="name"
+                required
+                class="w-full px-4 py-4 bg-slate-700 border border-slate-600 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all text-white"
+                placeholder="نام کامل خود را وارد کنید"
+              />
+              <p class="text-red-500 text-sm mt-1 hidden" id="error-name"></p>
+            </div>
+
+            <div>
+              <label class="block text-slate-300 font-medium mb-3" for="phone"
+                >شماره تماس</label
+              >
+              <input
+                type="tel"
+                name="phone"
+                id="phone"
+                required
+                class="w-full px-4 py-4 bg-slate-700 border border-slate-600 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all text-white"
+                placeholder="09123456789"
+              />
+              <p class="text-red-500 text-sm mt-1 hidden" id="error-phone"></p>
+            </div>
+
+            <div>
+              <label
+                class="block text-slate-300 font-medium mb-3"
+                for="inquiryType"
+                >نوع تجهیزات مورد نیاز</label
+              >
+              <select
+                name="inquiryType"
+                id="inquiryType"
+                required
+                class="w-full px-4 py-4 bg-slate-700 border border-slate-600 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all text-white"
+              >
+                <option value="">انتخاب کنید</option>
+                <option value="تجهیزات تشخیصی">تجهیزات تشخیصی</option>
+                <option value="تجهیزات درمانی">تجهیزات درمانی</option>
+                <option value="تجهیزات جراحی">تجهیزات جراحی</option>
+                <option value="تجهیزات کلینیک">تجهیزات کلینیک</option>
+              </select>
+              <p
+                class="text-red-500 text-sm mt-1 hidden"
+                id="error-inquiryType"
+              ></p>
+            </div>
+
+            <div>
+              <label class="block text-slate-300 font-medium mb-3" for="message"
+                >توضیحات</label
+              >
+              <textarea
+                rows="4"
+                name="message"
+                id="message"
+                required
+                class="w-full px-4 py-4 bg-slate-700 border border-slate-600 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all text-white"
+                placeholder="توضیحات تکمیلی خود را بنویسید..."
+              ></textarea>
+              <p
+                class="text-red-500 text-sm mt-1 hidden"
+                id="error-message"
+              ></p>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full btn-primary text-white py-4 rounded-xl font-bold text-lg"
+            >
+              ارسال درخواست (نمونه)
+            </button>
+          </form>
+
+          <div
+            id="formSuccess"
+            class="mt-6 p-4 bg-green-700 rounded-xl text-white hidden"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  async function submitForm(event) {
+    event.preventDefault();
+
+    // Clear previous error messages
+    ["name", "phone", "inquiryType", "message"].forEach((field) => {
+      const errorEl = document.getElementById("error-" + field);
+      errorEl.textContent = "";
+      errorEl.classList.add("hidden");
+    });
+    const successEl = document.getElementById("formSuccess");
+    successEl.textContent = "";
+    successEl.classList.add("hidden");
+
+    // Gather form data
+    const form = event.target;
+    const data = {
+      name: form.name.value.trim(),
+      phone: form.phone.value.trim(),
+      inquiryType: form.inquiryType.value,
+      message: form.message.value.trim(),
+    };
+
+    try {
+      const response = await fetch("http://localhost:5000/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        const result = await response.json();
+        if (result.errors) {
+          for (const [field, msg] of Object.entries(result.errors)) {
+            const errEl = document.getElementById("error-" + field);
+            errEl.textContent = msg;
+            errEl.classList.remove("hidden");
+          }
+        } else {
+          alert("خطایی رخ داد، لطفاً دوباره تلاش کنید.");
+        }
+        return;
+      }
+
+      const result = await response.json();
+      if (result.success) {
+        successEl.textContent = result.message;
+        successEl.classList.remove("hidden");
+        form.reset();
+      }
+    } catch (e) {
+      alert("خطا در ارسال اطلاعات، اتصال اینترنت خود را بررسی کنید.");
+      console.error(e);
+    }
+  }
+</script>
+
+            <div class="border-t border-slate-800 mt-12 pt-8 text-center text-slate-400">
+                <p>&copy; 1403 پارس دنتال. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Update navigation
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.category-filter');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter products with animation
+            products.forEach((product, index) => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'block';
+                    setTimeout(() => {
+                        product.style.opacity = '1';
+                        product.style.transform = 'translateY(0)';
+                    }, index * 100);
+                } else {
+                    product.style.opacity = '0';
+                    product.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        product.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth transitions to product cards
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                card.style.transition = 'all 0.3s ease';
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'977d8df87073c518',t:'MTc1NjY1NDA3My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
